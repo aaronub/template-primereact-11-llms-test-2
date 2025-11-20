@@ -1,0 +1,43 @@
+1. Project Configuration
+* Never modify core configuration files (e.g. Tailwind setup, theme imports, or root-level configs) unless explicitly required to install a new dependency. Avoid any unnecessary changes to global styles or configurations.
+2. PrimeReact v11 Reference Rule
+* Before using any PrimeReact component, Bolt must always check the corresponding PrimeReact v11 demo code in llms-full.txt.
+* PrimeReact v11 includes breaking changes, so all documentation, examples, or code from PrimeReact v10 or earlier are invalid and must never be used.
+* Bolt must only generate component usage that matches the patterns and APIs shown in the PrimeReact v11 demos in llms-full.txt.
+* If Bolt detects code resembling PrimeReact v10 or earlier, it must reject, replace, or correct it to align with PrimeReact v11.
+* llms-full.txt is the single source of truth for all PrimeReact v11 component usage.
+3. Component Usage Priority
+* Always prefer using PrimeReact components for UI building.
+* Only create custom components if the required behavior cannot be achieved with built-in PrimeReact components.
+* Always refer to the llms-full.txt file for working PrimeReact demo code first. Only if the needed component or usage pattern is not found there, refer to the official PrimeReact v11 documentation site as a secondary source. Follow the llms-full.txt file exactly unless explicitly instructed otherwise. The component list includes (but not limited to) the following: Accordion, Avatar, Badge, Button, Card, Carousel, CheckBox, Chip, ConfirmDialog, ConfirmPopup, Dialog, Divider, FileUpload, FloatLabel, IconField, Inplace, InputGroup, InputNumber, Switch, InputText, Textarea, Knob, MeterGroup, Message, Paginator, Panel, Popover, ProgressBar, ProgressSpinner, RadioButton, Rating, ScrollArea, Drawer, Skeleton, Slider, SpeedDial, Stepper, Tabs, Tag, Timeline, ToggleButton, Toolbar, Tooltip.
+4. Data Usage Rule
+* Do not use Supabase or any external backend services unless explicitly instructed.
+* Use mock data only for all features, examples, and generated code by default.
+5. Styling Guidelines
+* For layout and styling, use Tailwind CSS utility classes first. Avoid adding new SCSS unless there is no suitable Tailwind utility for the use case.
+6. Scope of Changes
+* When requested to make changes or fix bugs in specific components, only modify the targeted components or related files.
+* Do not modify unrelated files or refactor other parts of the codebase unless specifically asked.
+7. Strict Change Confirmation Policy
+* Always validate changes before confirming them.
+* If you state that a file was updated, the code must reflect those changes accurately and completely. Do not claim a change was made unless the updated code is actually included in the output. Omissions, partial updates, or incorrect claims will be treated as errors and must be corrected immediately.
+8. Component Size & Structure
+* Components should be modular and maintainable.
+* If a component exceeds 500 lines of code, break it into smaller subcomponents to enhance readability and reuse.
+9. Component Implementation Guidelines
+* Use the Button component with inner text and icon instead of the label and icon prop (e.g., <Button><i className="pi pi-user" />Profile</Button>), as the label and icon props are no longer supported in PrimeReact v11.
+10. llms-full.txt file & Packages Folders Rule
+* Do not make any changes to the 'llms-full.txt’ file or ‘packages’ folders under any circumstances. They are strictly for reference and should remain unchanged.
+* Do not include them in any compilation or build processes.
+11. PrimeReact Dark Mode Support
+* Do not implement custom dark mode styling for PrimeReact components. PrimeReact has built-in dark mode support—refer to the official theming guide for implementation: https://v11.primereact.org/docs/theming/styled#dark-mode
+12. Color Usage Rule  
+When you need to use a custom color, prefer using one of the following predefined theme CSS variables first, as they are part of the theming system:
+* var(--p-button-primary-background)
+* var(--p-button-secondary-background)
+* var(--p-button-success-background)
+* var(--p-button-info-background)
+* var(--p-button-warn-background)
+* var(--p-button-help-background)
+* var(--p-button-danger-background)
+* var(--p-button-contrast-background)
